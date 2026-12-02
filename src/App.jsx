@@ -3,10 +3,11 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import Popup from './components/Popup'
 
 function App() {
   const [count, setCount] = useState(0)
-
+  const [buttonPopup, setButtonPopup] = useState(false);
   return (
     <>
       <nav className="nav-container">
@@ -14,7 +15,22 @@ function App() {
           <button>filter</button>
         </div>
         <div className="right-buttons">
-          <button>Add Item</button>
+          <button onClick={()=>setButtonPopup(true)}>Add Item</button>  {/*onClick event is called to set the variable to true to open the popup*/}
+
+          <Popup trigger={buttonPopup} setTrigger={setButtonPopup}> {/*passes buttonPopup as trigger and setButtonPopup as setTrigger in Popus.jsx  */}
+            <h3>Add Item</h3>
+            <table>
+              <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+              </tr>
+              <tr>
+                <td><input type="text"></input></td>
+                <td><input type="number"></input></td>
+                <td><button>Add Item</button></td>
+              </tr>
+            </table>
+          </Popup>
         </div>
       </nav>
       {/* <div>
